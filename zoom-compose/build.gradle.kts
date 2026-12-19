@@ -13,7 +13,10 @@ plugins {
 
 android {
     namespace = "com.mikelward.androidzoom.compose"
-    compileSdk = 37
+    // 37.1: Compose 1.13 (BOM 2026.12) requires the 37.1 minor API level.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // The floor across the consumer fleet -- clothescast. Raising it
