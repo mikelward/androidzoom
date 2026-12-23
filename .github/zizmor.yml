@@ -59,6 +59,9 @@ rules:
     ignore:
       # The sweep: never checks out or executes pull request code at all.
       - codex-review.yml
+      # Checks out only the default branch, and reads pull requests through
+      # the API: see the comment at the top of the file.
+      - outside-review.yml
       # The consumer-side check: pull_request_target so the JOB DEFINITION
       # always loads from the default branch (a bare pull_request would let
       # a PR editing this file replace the call with one that always

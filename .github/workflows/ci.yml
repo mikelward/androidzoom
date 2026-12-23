@@ -162,6 +162,11 @@ jobs:
       - name: Verify the Maven merge guard
         run: ./scripts/merge-maven-tree-test.sh
 
+      # What decides whether an outside pull request may merge. Pure shell
+      # against a stand-in `gh`, so it touches no network.
+      - name: Verify the outside-review check
+        run: ./scripts/outside-review-test.sh
+
       # A guard against a *false pass* cannot be proven by a passing run. The
       # version this check replaced -- ported from snoozemo, where it had been
       # enforcing nothing -- went green with an androidx dependency present,

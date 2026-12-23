@@ -2,6 +2,10 @@
 
 - **Ruleset.** Require `lanes`, `codex` and `zizmor` on `main`, as the siblings do
   (`repo setup` in mikelward/repo).
+- **Outside pull requests: finish the trial.** `outside-review.yml` holds them until
+  the maintainer approves the latest commit. Require its `outside-review` status in
+  the `main` ruleset, try it with a pull request from another account, then move the
+  script to one shared repository and roll it out to the siblings.
 - **Adopt in each app, one at a time.** clothescast first (new), then snoozemo,
   stopdash, and simmo last (billed CI). Each migration deletes the app's own
   copy of the math and the gesture and keeps its storage and Settings controls.

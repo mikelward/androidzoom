@@ -1,0 +1,51 @@
+# Holds a pull request from outside until the maintainer approves its latest
+# commit, while the maintainer's own and the update bot's still merge on
+# automated checks alone. A ruleset can't say that: its approval count applies
+# to everyone. So this posts an `outside-review` commit status for the ruleset
+# to require. TODO.md says what is left of the trial.
+#
+# Safe with a write token: every trigger takes this file from the default
+# branch, and the job checks out only that branch. It reads pull requests
+# through the API and runs nothing from them.
+#
+# A review reaches it through codex-review-listener, because a workflow
+# triggered by the review itself would be read from the pull request. That is
+# a NAME match: renaming the listener cuts it off, leaving only the schedule.
+#
+# Each run covers every open pull request, so one replaced while it waits its
+# turn loses nothing. If this never runs, the status is missing and the pull
+# request stays held.
+name: outside-review
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, closed]
+  workflow_run:
+    workflows: [codex-review-listener]
+    types: [completed]
+  schedule:
+    - cron: '41 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+concurrency:
+  group: outside-review
+  cancel-in-progress: false
+jobs:
+  sweep:
+    if: github.event_name != 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Post the status on every open pull request
+        run: ./scripts/outside-review.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TRUSTED: mikelward mikelward-update[bot]
+          REVIEWER: mikelward
