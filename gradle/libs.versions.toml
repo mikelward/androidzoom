@@ -3,7 +3,7 @@
 # app together puts both builds' AGP and Kotlin in one Gradle invocation, and
 # AGP refuses to compare two versions at all. See AGENTS.md.
 [versions]
-activity = "1.13.0"
+activity = "1.13.1"
 agp = "9.5.3"
 composeBom = "2026.12.00"
 junit = "4.13.2"
